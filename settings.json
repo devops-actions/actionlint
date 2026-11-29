@@ -1,18 +1,18 @@
 {
   "actionlintrepo": "jdx/jactionlint",
   "actionlintname": "jactionlint",
-  "actionlintversiontag": "2.6.0",
+  "actionlintversiontag": "2.7.0",
   "checksums": {
-    "darwin_amd64": "aa89c49ad5c9530f2308f18333166050f97f14d420f478a8225d043bef1e2cab",
-    "darwin_arm64": "c3f373c7eac668aacb390b9c802cf4b5e2ad1a11b0b0c0aea6b04ca0cfa0c018",
-    "freebsd_386": "6d113d7f52f28ccd6e3e6a05d172dfeec82bc28067e755c2007c20e70dded256",
-    "freebsd_amd64": "0636bee0bf322433001adb8bdc0c05babd018cf43f22ee13b1f6b223bfd8fdd5",
-    "linux_386": "600e91b9c185364fb6e3f6353df939b8b62df8045181a4650c4054dbc2130c0a",
-    "linux_amd64": "d5400967b8f0d3a5ae9a4cee21f56400a50eb3f05d0cbb4ef17184f17f0760c8",
-    "linux_arm64": "c726185a85f26d09aa94ea556509a19827979074b35d65f357f3a4947573e934",
-    "linux_armv6": "bdc4a1f3f3b05be9c71ab505b839c29fc8ab91ee5bd092fcb117f8f6f4312fdf",
-    "windows_386": "6d0b568419e4fc031c4fe50f5152c441b5940f4432f55107d99927479506cc09",
-    "windows_amd64": "e939dd8c0eeeb620e70d30aa9aa21c671be078876660a831a82d07e372f0fa4d",
-    "windows_arm64": "18fc5bd05e94b2fef1ebf76e7e763d0624f93223cc582a2f159d42c471d97730"
+    "darwin_amd64": "a383f17a2d5cc1b26bc5a0e531175704a94ac2b08abbb5f6d46027f36fa3a244",
+    "darwin_arm64": "2d5b5cad53212b5d6eee235596715c24d25acbcdbe73e347fe49785395458814",
+    "freebsd_386": "3529d7409207dd3fd8daaa70a7d6e86fd27cbf476f17dd2f6e36b0a68ed96620",
+    "freebsd_amd64": "f3156adaad28c7a17cd6187a57a94887552d8b7549ce32a09779fe7878a2a668",
+    "linux_386": "8c99adecd93920603982adbd06e42f346daa56669ad1f47de0ae4fb4ef2559cc",
+    "linux_amd64": "a86405db17b2dd04c0b431d07da7c4cc3ff49f13f5b3c0f72d732d72af4bee7a",
+    "linux_arm64": "a615936cb17f36a9a6472d3a402a0752403b49c5cf18c1820cdbc74012759fa4",
+    "linux_armv6": "5f0a08791d7169e069428b50046451cf97cd90101c3d80f8f4fc067efc958215",
+    "windows_386": "09d8c74d27e516c4a9e80d8f67ea0e845ee84e3b9258cc56c865d7ce67d4d500",
+    "windows_amd64": "61909e844575bf04f0418df0d1e1aa2674bff760597f85fa64eccbcee5cfdc86",
+    "windows_arm64": "916f788cb314dea7d6ca3bc3b9e762fa08c181f19a19d66a8ce6ce1ae75b2c58"
   }
 }
