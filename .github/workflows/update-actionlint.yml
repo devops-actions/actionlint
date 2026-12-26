@@ -1,9 +1,5 @@
 name: Update the actionlint reference
 on:
-  push:
-    paths:
-      - .github/workflows/update-actionlint.yml
-
   schedule:
     - cron: '0 0 * * 0' # every Monday at midnight
 
@@ -20,12 +16,12 @@ jobs:
       pull-requests: write
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@v2.24.0
         with:
           egress-policy: audit
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: fregante/setup-git-user@024bc0b8e177d7e77203b48dab6fb45666854b35 # v2.0.2
+      - uses: actions/checkout@v7.0.1
+      - uses: fregante/setup-git-user@v2.0.2
 
       - shell: pwsh
         env:

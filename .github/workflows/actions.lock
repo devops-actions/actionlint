@@ -25,6 +25,10 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
         - 'step-security/harden-runner@v2.24.0'
+    '.github/workflows/update-actionlint.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'fregante/setup-git-user@v2.0.2'
+        - 'step-security/harden-runner@v2.24.0'
     '.github/workflows/workflow-with-errors.yml':
         - 'step-security/harden-runner@v2.24.0'
 dependencies:
@@ -43,6 +47,11 @@ dependencies:
         commit: 'sha1-d142a09c7661623a1f80b4267ee80ee321c20e3c'
         owner_id: 94139416
         repo_id: 426154287
+    'fregante/setup-git-user@v2.0.2':
+        ref: 'v2.0.2'
+        commit: 'sha1-024bc0b8e177d7e77203b48dab6fb45666854b35'
+        owner_id: 1402241
+        repo_id: 305540254
     'github/super-linter@v7':
         ref: 'v7'
         commit: 'sha1-b807e99ddd37e444d189cfd2c2ca1274d8ae8ef1'
