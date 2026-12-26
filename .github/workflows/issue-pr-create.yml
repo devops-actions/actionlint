@@ -19,7 +19,7 @@ jobs:
       pull-requests: write
     steps:
         - name: Harden the runner (Audit all outbound calls)
-          uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+          uses: step-security/harden-runner@v2.24.0
           with:
             egress-policy: audit
 
@@ -29,7 +29,7 @@ jobs:
             echo "$CONTEXT"
            
 
-        - uses: devops-actions/issue-comment-tag@d142a09c7661623a1f80b4267ee80ee321c20e3c # v1.0.0
+        - uses: devops-actions/issue-comment-tag@v1.0.0
           if: ${{ github.event_name != 'push' }}
           with:
             team: ${{ vars.TAG_TEAM }}
