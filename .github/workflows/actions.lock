@@ -7,12 +7,12 @@ workflows:
     '.github/workflows/actions-example-checker.yml': []
     '.github/workflows/approve-dependabot-pr.yml': []
     '.github/workflows/auto-assign.yml':
-        - 'step-security/harden-runner@v2.24.0'
+        - 'step-security/harden-runner@v2.24.1'
         - 'wow-actions/auto-assign@v3.0.2'
     '.github/workflows/dependency-review.yml': []
     '.github/workflows/issue-pr-create.yml':
         - 'devops-actions/issue-comment-tag@v1.0.0'
-        - 'step-security/harden-runner@v2.24.0'
+        - 'step-security/harden-runner@v2.24.1'
     '.github/workflows/issue-pr-tag.yml': []
     '.github/workflows/ossf-analysis.yml': []
     '.github/workflows/release.yml': []
@@ -20,17 +20,17 @@ workflows:
     '.github/workflows/superlinter.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/super-linter@v7'
-        - 'step-security/harden-runner@v2.24.0'
+        - 'step-security/harden-runner@v2.24.1'
     '.github/workflows/test-local-action.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
-        - 'step-security/harden-runner@v2.24.0'
+        - 'step-security/harden-runner@v2.24.1'
     '.github/workflows/update-actionlint.yml':
         - 'actions/checkout@v7.0.1'
         - 'fregante/setup-git-user@v2.0.2'
-        - 'step-security/harden-runner@v2.24.0'
+        - 'step-security/harden-runner@v2.24.1'
     '.github/workflows/workflow-with-errors.yml':
-        - 'step-security/harden-runner@v2.24.0'
+        - 'step-security/harden-runner@v2.24.1'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -57,9 +57,9 @@ dependencies:
         commit: 'sha1-b807e99ddd37e444d189cfd2c2ca1274d8ae8ef1'
         owner_id: 9919
         repo_id: 633129333
-    'step-security/harden-runner@v2.24.0':
-        ref: 'v2.24.0'
-        commit: 'sha1-a0aec960f8e7f7f2a0335a089fb53d28a4bedeab'
+    'step-security/harden-runner@v2.24.1':
+        ref: 'v2.24.1'
+        commit: 'sha1-2729a7c62761011636927c1fdd6ae297c79cf96c'
         owner_id: 88700172
         repo_id: 422287306
     'wow-actions/auto-assign@v3.0.2':
