@@ -33,17 +33,40 @@ jobs:
           # read the current settings: they hold the repository we download the actionlint binaries from
           $currentSettings = Get-Content -Path settings.json | ConvertFrom-Json
           $repo = $currentSettings.actionlintrepo
-          $name = $currentSettings.actionlintname
+
+          # the API follows a renamed repository, so store the name it has now. Stop when the owner
+          # changed: that needs a human to look at it before we trust the new location
+          $headers = @{ Authorization = "Bearer $($env:GH_TOKEN)" }
+          $currentRepo = (Invoke-RestMethod -Uri "https://api.github.com/repos/$repo" -Headers $headers).full_name
+          if (-not $currentRepo -or $currentRepo.Split('/')[0] -ne $repo.Split('/')[0]) {
+            Write-Host "::error::Repository [$repo] is now [$currentRepo], which has another owner, cannot continue"
+            exit 1
+          }
+          if ($currentRepo -ne $repo) {
+            Write-Host "::notice::Repository [$repo] was renamed to [$currentRepo]"
+            $repo = $currentRepo
+          }
 
           # get the latest version of actionlint from the github releases in that repo
-          $headers = @{ Authorization = "Bearer $($env:GH_TOKEN)" }
-          $latest=(Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers $headers).tag_name
+          $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers $headers
           # remove the v from the version number
-          $latest=$latest.Substring(1)
-          Write-Host "Found the lastest version of $($repo):$latest"
+          $latest = $release.tag_name.Substring(1)
+          Write-Host "Found the latest version of $($repo): $latest"
+
+          # the release assets and the binary are named after the tool, read that name from the checksums file
+          $suffix = "_$($latest)_checksums.txt"
+          $checksumAssets = @($release.assets.name | Where-Object { $_ -and $_.EndsWith($suffix) })
+          if ($checksumAssets.Count -ne 1) {
+            Write-Host "::error::Expected one [*$suffix] asset in release [v$latest] of [$repo], found [$($checksumAssets.Count)] in: $($release.assets.name -join ', ')"
+            exit 1
+          }
+          $name = $checksumAssets[0].Substring(0, $checksumAssets[0].Length - $suffix.Length)
+          if ($name -ne $currentSettings.actionlintname) {
+            Write-Host "::notice::The release assets were renamed from [$($currentSettings.actionlintname)] to [$name]"
+          }
 
           # download the checksums file of that release: it lists the SHA256 hash of each platform archive
-          $checksumLines = gh release download "v$latest" --repo $repo --pattern "$($name)_$($latest)_checksums.txt" --output -
+          $checksumLines = gh release download "v$latest" --repo $repo --pattern $checksumAssets[0] --output -
           if ($LASTEXITCODE -ne 0) {
             Write-Host "Failed to download the checksums file for [$repo] version [$latest], cannot continue"
             exit 1
@@ -72,7 +95,7 @@ jobs:
           # only update if the actual values have changed
           $currentChecksums = $currentSettings.checksums | ConvertTo-Json -Compress
           $newChecksums = [pscustomobject]$checksums | ConvertTo-Json -Compress
-          if ($currentSettings.actionlintversiontag -eq $latest -and $currentChecksums -eq $newChecksums) {
+          if ($currentSettings.actionlintrepo -eq $repo -and $currentSettings.actionlintname -eq $name -and $currentSettings.actionlintversiontag -eq $latest -and $currentChecksums -eq $newChecksums) {
             echo "settings.json values have not changed, no need to create a PR"
             exit 0
           }
