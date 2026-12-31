@@ -9,6 +9,7 @@ workflows:
     '.github/workflows/auto-assign.yml':
         - 'step-security/harden-runner@v2.24.1'
         - 'wow-actions/auto-assign@v3.0.2'
+    '.github/workflows/check-for-release.yml': []
     '.github/workflows/dependency-review.yml': []
     '.github/workflows/issue-pr-create.yml':
         - 'devops-actions/issue-comment-tag@v1.0.0'
